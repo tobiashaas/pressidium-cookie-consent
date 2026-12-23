@@ -63,6 +63,20 @@ function activate_plugin(): void {
 }
 
 /**
+ * Clear scheduled events when the plugin is deactivated.
+ *
+ * The autoloader is not available if the version requirements are not met,
+ * so we can't use the `Consents_Cleaner::CRON_HOOK` constant here.
+ *
+ * @link https://developer.wordpress.org/reference/functions/register_deactivation_hook/
+ *
+ * @return void
+ */
+function deactivate_plugin(): void {
+    wp_unschedule_hook( 'pressidium_cookie_consent_delete_expired_consents' );
+}
+
+/**
  * Whether the plugin was just activated.
  *
  * @return bool
@@ -189,4 +203,5 @@ function init_plugin(): void {
 }
 
 register_activation_hook( __FILE__, __NAMESPACE__ . '\activate_plugin' );
+register_deactivation_hook( __FILE__, __NAMESPACE__ . '\deactivate_plugin' );
 add_action( 'plugins_loaded', __NAMESPACE__ . '\init_plugin' );

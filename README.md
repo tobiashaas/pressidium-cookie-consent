@@ -96,7 +96,7 @@ Ask users to consent again when you update your cookie policy.
 
 ![Consent Records tab screenshot](./.wordpress-org/screenshot-11.png)
 
-Record user consents to be able to provide proof of consent for auditing purposes.
+Record user consents to be able to provide proof of consent for auditing purposes. Set a retention period to delete old records automatically.
 
 ### 🎛️ Floating settings button
 

@@ -118,6 +118,7 @@ class Plugin {
             $hooks_manager->register( $this->container->get( 'feedback' ) );
             $hooks_manager->register( $this->container->get( 'cookies_block' ) );
             $hooks_manager->register( $this->container->get( 'wp_consent_api' ) );
+            $hooks_manager->register( $this->container->get( 'consents_cleaner' ) );
         } catch ( ContainerExceptionInterface | NotFoundExceptionInterface $exception ) {
             $this->logger->log_exception( $exception );
         }
@@ -211,6 +212,9 @@ class Plugin {
 
         $transient = new Transient();
         $this->container->add( 'transient', $transient );
+
+        $consents_cleaner = new Consents_Cleaner( $settings, $consents_table, $this->logger );
+        $this->container->add( 'consents_cleaner', $consents_cleaner );
 
         $upgrader = new Upgrader( $this->logger, $settings, $transient );
         $this->container->add( 'upgrader', $upgrader );

@@ -27,6 +27,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 final class Consents_Table extends Table {
 
     /**
+     * @var int Maximum number of records to delete with a single query.
+     */
+    const DELETE_BATCH_SIZE = 1000;
+
+    /**
      * Return the table name without the prefix.
      *
      * @return string
@@ -220,6 +225,44 @@ final class Consents_Table extends Table {
         }
 
         return $this->update_consent_record( $consent_record );
+    }
+
+    /**
+     * Delete the consent records that were last updated more than the given number of days ago.
+     *
+     * Checking `created_at` as well lets the query use the index on that column.
+     *
+     * @param int $days Number of days.
+     *
+     * @return int|false The number of deleted records, or `false` on error.
+     */
+    public function delete_records_older_than( int $days ) {
+        global $wpdb;
+
+        $table_name    = $this->get_prefix() . $this->get_table_name();
+        $cutoff        = max( 0, time() - $days * DAY_IN_SECONDS );
+        $total_deleted = 0;
+
+        do {
+            $deleted = $wpdb->query(
+                $wpdb->prepare(
+                    "DELETE FROM {$table_name}
+                    WHERE created_at < FROM_UNIXTIME( %d ) AND updated_at < FROM_UNIXTIME( %d )
+                    LIMIT %d",
+                    $cutoff,
+                    $cutoff,
+                    self::DELETE_BATCH_SIZE
+                )
+            );
+
+            if ( $deleted === false ) {
+                return false;
+            }
+
+            $total_deleted += $deleted;
+        } while ( $deleted === self::DELETE_BATCH_SIZE );
+
+        return $total_deleted;
     }
 
     /**

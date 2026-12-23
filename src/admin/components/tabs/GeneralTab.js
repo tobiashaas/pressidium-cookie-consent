@@ -184,6 +184,17 @@ function GeneralTab({ fonts }) {
             />
           </PanelRow>
           <PanelRow>
+            <TextControl
+              type="number"
+              min={0}
+              label={__('Consent records retention', 'pressidium-cookie-consent')}
+              help={__('Number of days to keep consent records after their last update, or 0 to keep them indefinitely. Records are kept for at least as many days as the cookie expiration below.', 'pressidium-cookie-consent')}
+              className="pressidium-text-control"
+              value={state.pressidiumOptions.consentRetentionDays ?? 0}
+              onChange={(value) => onPressidiumOptionChange('consentRetentionDays', value)}
+            />
+          </PanelRow>
+          <PanelRow>
             <ToggleControl
               label={__('Hide empty categories', 'pressidium-cookie-consent')}
               help={state.pressidiumOptions.hideEmptyCategories

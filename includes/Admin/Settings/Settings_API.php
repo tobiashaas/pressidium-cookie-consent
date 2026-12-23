@@ -786,6 +786,9 @@ class Settings_API implements Actions {
                         'recordConsents' => array(
                             'type' => 'boolean',
                         ),
+                        'consentRetentionDays' => array(
+                            'type' => 'integer',
+                        ),
                         'hideEmptyCategories' => array(
                             'type' => 'boolean',
                         ),

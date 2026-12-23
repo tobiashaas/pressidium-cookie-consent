@@ -219,6 +219,7 @@ class Settings {
                     'btn-floating-hover-icon'        => '#f9faff',
                 ),
                 'recordConsents'      => true,
+                'consentRetentionDays' => 0,
                 'hideEmptyCategories' => false,
                 'gcm'                 => array(
                     'enabled'          => false,

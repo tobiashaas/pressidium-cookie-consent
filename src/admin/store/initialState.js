@@ -283,6 +283,12 @@ export default {
     recordConsents: true,
 
     /*
+     * Number of days to keep consent records after their last update.
+     * Set to 0 to keep them indefinitely.
+     */
+    consentRetentionDays: 0,
+
+    /*
      * Hides cookie categories with no cookies.
      */
     hideEmptyCategories: false,
